@@ -1,1134 +1,512 @@
 <!DOCTYPE html>
-
 <html lang="ja">
-
 <head>
-
   <meta charset="UTF-8" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Apps | Taka Medical Apps</title>
-
   <meta
-
     name="description"
-
-    content="Taka Medical Apps が開発する、医療・看護・感染管理・フィジカルアセスメントの教育アプリ一覧。"
-
+    content="Taka Medical Apps が開発する、医療・看護・感染管理・抗菌薬・病態生理・フィジカルアセスメントの教育アプリ一覧。App Storeで5つのアプリを公開中。"
   />
-
   <style>
-
-    * {
-
-      box-sizing: border-box;
-
-    }
-
-    html {
-
-      scroll-behavior: smooth;
-
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-
       margin: 0;
-
       font-family:
-
-        -apple-system,
-
-        BlinkMacSystemFont,
-
-        "Helvetica Neue",
-
-        "Hiragino Kaku Gothic ProN",
-
-        "Yu Gothic",
-
-        Arial,
-
-        sans-serif;
-
+        -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+        "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
       background: #f5f7fb;
-
       color: #111827;
-
       line-height: 1.8;
-
     }
-
     header {
-
       position: sticky;
-
       top: 0;
-
       z-index: 10;
-
       background: rgba(255, 255, 255, 0.92);
-
       backdrop-filter: blur(18px);
-
       -webkit-backdrop-filter: blur(18px);
-
       border-bottom: 1px solid #e5e7eb;
-
     }
-
     .nav {
-
       max-width: 1120px;
-
       margin: 0 auto;
-
       padding: 14px 22px;
-
       display: flex;
-
       justify-content: space-between;
-
       align-items: center;
-
       gap: 20px;
-
     }
-
-    .brand {
-
-      color: #111827;
-
-      font-weight: 800;
-
-      text-decoration: none;
-
-      white-space: nowrap;
-
-    }
-
-    .nav-links {
-
-      display: flex;
-
-      align-items: center;
-
-      flex-wrap: wrap;
-
-      justify-content: flex-end;
-
-    }
-
+    .brand { color: #111827; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .nav a {
-
       color: #111827;
-
       text-decoration: none;
-
       margin-left: 18px;
-
       font-size: 14px;
-
       font-weight: 600;
-
     }
-
-    .nav a:hover,
-
-    .nav a:focus-visible {
-
-      color: #2563eb;
-
-    }
-
+    .nav a:hover, .nav a:focus-visible { color: #2563eb; }
     .hero {
-
       background:
-
-        radial-gradient(
-
-          circle at 85% 20%,
-
-          rgba(56, 189, 248, 0.24),
-
-          transparent 32%
-
-        ),
-
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.24), transparent 32%),
         linear-gradient(135deg, #0f172a, #1e3a8a);
-
       color: white;
-
       padding: 72px 22px;
-
     }
-
-    .hero-inner {
-
-      max-width: 1120px;
-
-      margin: 0 auto;
-
-    }
-
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
     h1 {
-
       margin: 0 0 18px;
-
       font-size: clamp(34px, 6vw, 56px);
-
       line-height: 1.1;
-
       letter-spacing: -0.04em;
-
     }
-
-    .hero p {
-
-      max-width: 760px;
-
-      margin: 0;
-
-      color: #dbeafe;
-
-      font-size: 17px;
-
-    }
-
-    main {
-
-      max-width: 1120px;
-
-      margin: 0 auto;
-
-      padding: 56px 22px;
-
-    }
-
-    .section-heading {
-
-      margin-bottom: 30px;
-
-    }
-
-    .section-heading h2 {
-
-      margin: 0 0 8px;
-
-      font-size: clamp(28px, 4vw, 38px);
-
-      letter-spacing: -0.03em;
-
-    }
-
-    .section-heading p {
-
-      max-width: 760px;
-
-      margin: 0;
-
-      color: #6b7280;
-
-    }
-
+    .hero p { max-width: 760px; margin: 0; color: #dbeafe; font-size: 17px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 56px 22px; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.03em; }
+    .section-heading p { max-width: 760px; margin: 0; color: #6b7280; }
     .app-card {
-
       display: grid;
-
       grid-template-columns: 120px 1fr;
-
       gap: 26px;
-
       margin-bottom: 28px;
-
       padding: 28px;
-
       background: white;
-
       border: 1px solid #e5e7eb;
-
       border-radius: 28px;
-
       box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
-
     }
-
-    .app-card:target {
-
-      scroll-margin-top: 100px;
-
-    }
-
+    .app-card:target { scroll-margin-top: 100px; }
     .app-icon {
-
       width: 120px;
-
       height: 120px;
-
       border-radius: 28px;
-
       object-fit: cover;
-
       background: #eef2ff;
-
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
-
     }
-
-    .app-content {
-
-      min-width: 0;
-
-    }
-
+    .app-content { min-width: 0; }
     .app-title-row {
-
       display: flex;
-
       justify-content: space-between;
-
       align-items: flex-start;
-
       gap: 18px;
-
       flex-wrap: wrap;
-
       margin-bottom: 6px;
-
     }
-
-    .app-title-row h2 {
-
-      margin: 0;
-
-      font-size: 30px;
-
-      line-height: 1.25;
-
-      letter-spacing: -0.03em;
-
-    }
-
-    h3 {
-
-      margin: 28px 0 10px;
-
-      font-size: 20px;
-
-    }
-
-    p {
-
-      margin: 0 0 14px;
-
-      color: #4b5563;
-
-    }
-
-    ul {
-
-      padding-left: 22px;
-
-      color: #4b5563;
-
-    }
-
-    li {
-
-      margin-bottom: 6px;
-
-    }
-
-    .labels {
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 8px;
-
-      margin-bottom: 12px;
-
-    }
-
-    .label {
-
-      display: inline-block;
-
-      padding: 5px 10px;
-
-      border-radius: 999px;
-
-      font-size: 13px;
-
-      font-weight: 700;
-
-    }
-
-    .label-featured {
-
-      background: #dbeafe;
-
-      color: #1e40af;
-
-    }
-
-    .label-review {
-
-      background: #ede9fe;
-
-      color: #5b21b6;
-
-    }
-
-    .label-education {
-
-      background: #dcfce7;
-
-      color: #166534;
-
-    }
-
+    .app-title-row h2 { margin: 0; font-size: 30px; line-height: 1.25; letter-spacing: -0.03em; }
+    h3 { margin: 28px 0 10px; font-size: 20px; }
+    p { margin: 0 0 14px; color: #4b5563; }
+    ul { padding-left: 22px; color: #4b5563; }
+    li { margin-bottom: 6px; }
+    .labels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .label { display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .label-featured { background: #dbeafe; color: #1e40af; }
+    .label-review { background: #ede9fe; color: #5b21b6; }
+    .label-education { background: #dcfce7; color: #166534; }
+    .label-free { background: #cffafe; color: #0e7490; }
     .status {
-
       display: inline-flex;
-
       align-items: center;
-
       gap: 8px;
-
       padding: 7px 12px;
-
       border-radius: 999px;
-
-      background: #f3f4f6;
-
-      color: #374151;
-
+      background: #ecfdf5;
+      color: #047857;
       font-size: 13px;
-
       font-weight: 700;
-
       white-space: nowrap;
-
     }
-
-    .status-dot {
-
-      width: 8px;
-
-      height: 8px;
-
-      border-radius: 50%;
-
-      background: #8b5cf6;
-
-    }
-
-    .button-row {
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 12px;
-
-      margin-top: 18px;
-
-    }
-
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    .status.soon { background: #f3f4f6; color: #374151; }
+    .status.soon .status-dot { background: #8b5cf6; }
+    .price-line { font-weight: 800; color: #111827; margin: 4px 0 0; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
     .button {
-
       display: inline-block;
-
       padding: 12px 18px;
-
       border-radius: 14px;
-
       background: #2563eb;
-
       color: white;
-
       text-decoration: none;
-
       font-size: 15px;
-
       font-weight: 700;
-
-      transition:
-
-        transform 0.2s ease,
-
-        background 0.2s ease;
-
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-
-    .button:hover,
-
-    .button:focus-visible {
-
-      background: #1d4ed8;
-
-      transform: translateY(-1px);
-
-    }
-
-    .button-secondary {
-
-      background: #eef2ff;
-
-      color: #1e40af;
-
-    }
-
-    .button-secondary:hover,
-
-    .button-secondary:focus-visible {
-
-      background: #dbeafe;
-
-    }
-
+    .button:hover, .button:focus-visible { background: #1d4ed8; transform: translateY(-1px); }
+    .button-secondary { background: #eef2ff; color: #1e40af; }
+    .button-secondary:hover, .button-secondary:focus-visible { background: #dbeafe; }
     .review-note {
-
       margin-top: 18px;
-
       padding: 16px 18px;
-
       background: #f5f3ff;
-
       border: 1px solid #ddd6fe;
-
       border-radius: 16px;
-
       color: #5b21b6;
-
       font-size: 14px;
-
     }
-
-    .notice {
-
-      margin-top: 34px;
-
-      padding: 22px;
-
-      background: #fff7ed;
-
-      border: 1px solid #fed7aa;
-
-      border-radius: 22px;
-
-      color: #7c2d12;
-
-      font-size: 14px;
-
-    }
-
-    .notice strong {
-
-      display: inline-block;
-
-      margin-bottom: 4px;
-
-    }
-
-    footer {
-
-      padding: 34px 22px;
-
-      border-top: 1px solid #e5e7eb;
-
-      color: #6b7280;
-
-      font-size: 13px;
-
-    }
-
-    .footer-inner {
-
-      max-width: 1120px;
-
-      margin: 0 auto;
-
+    .soon-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
       display: flex;
-
-      justify-content: space-between;
-
-      gap: 18px;
-
-      flex-wrap: wrap;
-
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #64748b;
+      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+      text-align: center;
+      line-height: 1.4;
     }
-
-    footer a {
-
-      margin-left: 14px;
-
-      color: #6b7280;
-
-      text-decoration: none;
-
+    .notice {
+      margin-top: 34px;
+      padding: 22px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 22px;
+      color: #7c2d12;
+      font-size: 14px;
     }
-
-    footer a:hover,
-
-    footer a:focus-visible {
-
-      color: #2563eb;
-
-    }
-
+    .notice strong { display: inline-block; margin-bottom: 4px; }
+    footer { padding: 34px 22px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 13px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    footer a { margin-left: 14px; color: #6b7280; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { color: #2563eb; }
     @media (max-width: 760px) {
-
-      .nav {
-
-        align-items: flex-start;
-
-        gap: 12px;
-
-      }
-
-      .nav-links {
-
-        justify-content: flex-end;
-
-      }
-
-      .nav a {
-
-        margin-left: 12px;
-
-        margin-bottom: 6px;
-
-      }
-
-      .hero {
-
-        padding: 58px 22px;
-
-      }
-
-      main {
-
-        padding-top: 42px;
-
-      }
-
-      .app-card {
-
-        grid-template-columns: 1fr;
-
-        padding: 22px;
-
-      }
-
-      .app-icon {
-
-        width: 96px;
-
-        height: 96px;
-
-        border-radius: 23px;
-
-      }
-
-      .app-title-row {
-
-        display: block;
-
-      }
-
-      .status {
-
-        margin-top: 12px;
-
-      }
-
+      .nav { align-items: flex-start; gap: 12px; }
+      .nav-links { justify-content: flex-end; }
+      .nav a { margin-left: 12px; margin-bottom: 6px; }
+      .hero { padding: 58px 22px; }
+      main { padding-top: 42px; }
+      .app-card { grid-template-columns: 1fr; padding: 22px; }
+      .app-icon, .soon-placeholder { width: 96px; height: 96px; border-radius: 23px; }
+      .app-title-row { display: block; }
+      .status { margin-top: 12px; }
     }
-
     @media (max-width: 520px) {
-
-      .nav {
-
-        display: block;
-
-      }
-
-      .nav-links {
-
-        justify-content: flex-start;
-
-        margin-top: 10px;
-
-      }
-
-      .nav a {
-
-        margin: 0 14px 6px 0;
-
-      }
-
-      .app-title-row h2 {
-
-        font-size: 26px;
-
-      }
-
-      .button {
-
-        width: 100%;
-
-        text-align: center;
-
-      }
-
-      footer a {
-
-        margin: 0 14px 0 0;
-
-      }
-
+      .nav { display: block; }
+      .nav-links { justify-content: flex-start; margin-top: 10px; }
+      .nav a { margin: 0 14px 6px 0; }
+      .app-title-row h2 { font-size: 26px; }
+      .button { width: 100%; text-align: center; }
+      footer a { margin: 0 14px 0 0; }
     }
-
   </style>
-
 </head>
-
 <body>
-
   <header>
-
     <div class="nav">
-
       <a class="brand" href="index.html">Taka Medical Apps</a>
-
       <nav class="nav-links" aria-label="Main navigation">
-
         <a href="index.html">Home</a>
-
         <a href="apps.html" aria-current="page">Apps</a>
-
         <a href="about.html">About</a>
-
         <a href="support.html">Support</a>
-
         <a href="privacy.html">Privacy</a>
-
       </nav>
-
     </div>
-
   </header>
 
   <section class="hero">
-
     <div class="hero-inner">
-
       <h1>Apps</h1>
-
       <p>
-
-        Taka Medical Apps が開発する、医療・看護・感染管理・
-
-        フィジカルアセスメントの教育・学習支援アプリをご紹介します。
-
+        Taka Medical Apps が開発する、医療・看護・感染管理・抗菌薬・病態生理・
+        フィジカルアセスメントの教育・学習支援アプリをご紹介します。現在、App Storeで5つのアプリを公開中です。
       </p>
-
     </div>
-
   </section>
 
   <main>
-
     <div class="section-heading">
-
-      <h2>Our Apps</h2>
-
+      <h2>公開中のアプリ</h2>
       <p>
-
-        医療・看護を学ぶ方が、必要な知識を整理し、
-
-        継続的に学習できることを目的として開発しています。
-
+        医療・看護を学ぶ方が、必要な知識を整理し、継続的に学習できることを目的として開発しています。
       </p>
-
     </div>
 
     <article class="app-card" id="assessment-navi">
-
-      <img
-
-        class="app-icon"
-
-        src="assessment-navi-icon.png"
-
-        alt="Assessment Navi アプリアイコン"
-
-      >
-
+      <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/71/bf/61/71bf6194-1d5b-2653-d0f1-9c6156a92a46/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg" alt="AssessmentNavi アプリアイコン">
       <div class="app-content">
-
         <div class="app-title-row">
-
           <div>
-
             <div class="labels">
-
               <span class="label label-featured">Featured App</span>
-
               <span class="label label-education">Education Tool</span>
-
             </div>
-
-            <h2>Assessment Navi</h2>
-
+            <h2>AssessmentNavi</h2>
+            <p class="price-line">¥1,500 買い切り</p>
           </div>
-
-          <div class="status">
-
-            <span class="status-dot" aria-hidden="true"></span>
-
-            App Store 審査中
-
-          </div>
-
+          <div class="status"><span class="status-dot" aria-hidden="true"></span>App Store 公開中</div>
         </div>
-
         <p>
-
-          Assessment Naviは、フィジカルアセスメントと臨床推論の学習を支援する教育アプリです。
-
-          症状、観察項目、Red Flags、アセスメントの考え方を整理し、
-
-          学生や医療従事者の学習をサポートします。
-
+          AssessmentNaviは、フィジカルアセスメントと臨床推論の学習を支援する教育アプリです。
+          症状、観察項目、Red Flags、アセスメントの考え方を整理し、学生や医療従事者の学習をサポートします。
         </p>
-
         <h3>主な内容</h3>
-
         <ul>
-
           <li>フィジカルアセスメントの基本整理</li>
-
           <li>症状別の観察ポイント</li>
-
           <li>Red Flagsの確認</li>
-
           <li>問診・視診・触診・打診・聴診の学習</li>
-
           <li>臨床推論の考え方</li>
-
           <li>ケースベースの学習</li>
-
         </ul>
-
         <h3>対象</h3>
-
         <ul>
-
           <li>看護学生</li>
-
           <li>新人看護師</li>
-
           <li>医療従事者</li>
-
           <li>フィジカルアセスメントを学び直したい方</li>
-
         </ul>
-
         <div class="button-row">
-
-          <a class="button" href="support.html">
-
-            サポートを見る
-
-          </a>
-
+          <a class="button" href="https://apps.apple.com/jp/app/assessmentnavi/id6788791105" target="_blank" rel="noopener">App Storeで見る</a>
+          <a class="button button-secondary" href="support.html">サポートを見る</a>
         </div>
-
       </div>
-
-    </article>
-
-    <article class="app-card" id="antibiotic-atlas">
-
-      <img
-
-        class="app-icon"
-
-        src="antibiotic-atlas-icon.png"
-
-        alt="Antibiotic Atlas アプリアイコン"
-
-      >
-
-      <div class="app-content">
-
-        <div class="app-title-row">
-
-          <div>
-
-            <div class="labels">
-
-              <span class="label label-review">Under App Review</span>
-
-              <span class="label label-education">Education Tool</span>
-
-            </div>
-
-            <h2>Antibiotic Atlas</h2>
-
-          </div>
-
-          <div class="status">
-
-            <span class="status-dot" aria-hidden="true"></span>
-
-            App Store 審査中
-
-          </div>
-
-        </div>
-
-        <p>
-
-          Antibiotic Atlasは、抗菌薬、細菌学、耐性機序、
-
-          抗菌スペクトラムなどの基礎知識を整理して学ぶための教育アプリです。
-
-          抗菌薬と細菌に関する情報を横断的に確認し、
-
-          医療従事者や学生の学習を支援します。
-
-        </p>
-
-        <h3>主な内容</h3>
-
-        <ul>
-
-          <li>抗菌薬の分類と特徴</li>
-
-          <li>主要な細菌の基本情報</li>
-
-          <li>抗菌スペクトラムの学習</li>
-
-          <li>耐性機序の整理</li>
-
-          <li>抗菌薬と細菌の比較</li>
-
-          <li>お気に入り・履歴・コレクション機能</li>
-
-          <li>復習を支援する学習機能</li>
-
-        </ul>
-
-        <h3>対象</h3>
-
-        <ul>
-
-          <li>看護学生・医療系学生</li>
-
-          <li>看護師・薬剤師・その他の医療従事者</li>
-
-          <li>感染症・抗菌薬・細菌学を学び直したい方</li>
-
-        </ul>
-
-        <div class="review-note">
-
-          現在、Antibiotic AtlasはApp Storeでの公開に向けて審査中です。
-
-          公開後、このページにApp Storeへのリンクを掲載予定です。
-
-        </div>
-
-        <div class="button-row">
-
-          <a class="button" href="support.html">
-
-            サポートを見る
-
-          </a>
-
-          <a class="button button-secondary" href="privacy.html">
-
-            プライバシーポリシー
-
-          </a>
-
-        </div>
-
-      </div>
-
     </article>
 
     <article class="app-card" id="periop-navi">
-
-      <img
-
-        class="app-icon"
-
-        src="periop-navi-icon.png"
-
-        alt="周術期ナビ アプリアイコン"
-
-      >
-
+      <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/de/97/ebde979f-fbb1-982e-f0b4-826d803a2901/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="PeriopNavi アプリアイコン">
       <div class="app-content">
-
         <div class="app-title-row">
-
           <div>
-
             <div class="labels">
-
-              <span class="label label-review">Under App Review</span>
-
               <span class="label label-education">Education Tool</span>
-
             </div>
-
-            <h2>周術期ナビ</h2>
-
+            <h2>PeriopNavi（周術期ナビ）</h2>
+            <p class="price-line">¥1,000 買い切り・アプリ内課金なし</p>
           </div>
-
-          <div class="status">
-
-            <span class="status-dot" aria-hidden="true"></span>
-
-            App Store 申請準備中
-
-          </div>
-
+          <div class="status"><span class="status-dot" aria-hidden="true"></span>App Store 公開中</div>
         </div>
-
         <p>
-
-          周術期ナビは、手術を受ける患者に何が起きているのかを、
-
-          侵襲から生体反応、観察、看護介入までひとつながりで学ぶための教育アプリです。
-
-          術前・術中・術後・回復期の流れに沿って、
-
+          周術期ナビは、手術を受ける患者に何が起きているのかを、侵襲から生体反応、観察、看護介入まで
+          ひとつながりで学ぶための教育アプリです。術前・術中・術後・回復期の流れに沿って、
           「なぜそう観察するのか」を図解と用語カードで確認できます。
-
         </p>
-
         <h3>主な内容</h3>
-
         <ul>
-
           <li>全6章30節（基礎・術前・術中・術後・回復期・発展）</li>
-
           <li>侵襲から臨床症状までをたどる経路図・時間軸などの図解</li>
-
           <li>用語カード42枚（周術期の重要用語を横断的に参照）</li>
-
           <li>確認問題94問（節ごと・章ごとにまとめて演習）</li>
-
           <li>術前から回復期まで一人の患者を追う症例</li>
-
           <li>しおり・既読・間違えた問題の記録</li>
-
         </ul>
-
         <h3>特徴</h3>
-
         <ul>
-
           <li>完全オフライン動作（通信を一切行いません）</li>
-
           <li>買い切り／アプリ内課金なし・広告なし</li>
-
         </ul>
-
         <h3>対象</h3>
-
         <ul>
-
           <li>看護学生（周術期実習の前後）</li>
-
           <li>新人看護師</li>
-
           <li>手術室・外科病棟に配属された方</li>
-
           <li>周術期看護を学び直したい方</li>
-
         </ul>
-
-        <div class="review-note">
-
-          現在、周術期ナビはApp Storeでの公開に向けて準備中です。
-
-          公開後、このページにApp Storeへのリンクを掲載予定です。
-
-        </div>
-
         <div class="button-row">
-
-          <a class="button" href="support.html">
-
-            サポートを見る
-
-          </a>
-
-          <a class="button button-secondary" href="privacy.html">
-
-            プライバシーポリシー
-
-          </a>
-
+          <a class="button" href="https://apps.apple.com/jp/app/periopnavi/id6792427680" target="_blank" rel="noopener">App Storeで見る</a>
+          <a class="button button-secondary" href="support.html">サポートを見る</a>
         </div>
-
       </div>
-
     </article>
 
+    <article class="app-card" id="antibiotic-atlas">
+      <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/f6/9f/7ef69f48-5335-32e6-3b49-655301fe9a08/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="Antibiotic Atlas アプリアイコン">
+      <div class="app-content">
+        <div class="app-title-row">
+          <div>
+            <div class="labels">
+              <span class="label label-education">Education Tool</span>
+            </div>
+            <h2>Antibiotic Atlas</h2>
+            <p class="price-line">¥2,000 買い切り</p>
+          </div>
+          <div class="status"><span class="status-dot" aria-hidden="true"></span>App Store 公開中</div>
+        </div>
+        <p>
+          Antibiotic Atlasは、抗菌薬、細菌学、耐性機序、抗菌スペクトラムなどの基礎知識を整理して学ぶための
+          教育アプリです。抗菌薬と細菌に関する情報を横断的に確認し、医療従事者や学生の学習を支援します。
+        </p>
+        <h3>主な内容</h3>
+        <ul>
+          <li>抗菌薬の分類と特徴</li>
+          <li>主要な細菌の基本情報</li>
+          <li>抗菌スペクトラムの学習</li>
+          <li>耐性機序の整理</li>
+          <li>抗菌薬と細菌をつなぐナレッジグラフ</li>
+          <li>お気に入り・履歴・コレクション機能</li>
+        </ul>
+        <h3>対象</h3>
+        <ul>
+          <li>看護学生・医療系学生</li>
+          <li>看護師・薬剤師・その他の医療従事者</li>
+          <li>感染症・抗菌薬・細菌学を学び直したい方</li>
+        </ul>
+        <div class="button-row">
+          <a class="button" href="https://apps.apple.com/jp/app/antibiotic-atlas/id6790057600" target="_blank" rel="noopener">App Storeで見る</a>
+          <a class="button button-secondary" href="support.html">サポートを見る</a>
+        </div>
+      </div>
+    </article>
 
-    <div class="notice">
+    <article class="app-card" id="microbe-navi">
+      <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/83/6a/43/836a4392-3a6e-4ef7-1c58-04e1672ffe8d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="微生物ナビ アプリアイコン">
+      <div class="app-content">
+        <div class="app-title-row">
+          <div>
+            <div class="labels">
+              <span class="label label-free">無料</span>
+              <span class="label label-education">Education Tool</span>
+            </div>
+            <h2>微生物ナビ｜感染対策と病原体</h2>
+            <p class="price-line">無料（アプリ内課金あり）</p>
+          </div>
+          <div class="status"><span class="status-dot" aria-hidden="true"></span>App Store 公開中</div>
+        </div>
+        <p>
+          微生物ナビは、細菌・真菌・ウイルスといった病原体と、感染対策の基礎を整理して学ぶための教育アプリです。
+          カード形式で病原体の特徴を確認し、演習問題で理解を深められます。まずは無料で試せます。
+        </p>
+        <h3>主な内容</h3>
+        <ul>
+          <li>細菌・真菌・ウイルス・概念カード</li>
+          <li>耐性菌（CRE・CPEなど）を含む病原体の整理</li>
+          <li>感染対策の考え方</li>
+          <li>理解を確認する演習問題</li>
+          <li>お気に入り・学習の記録</li>
+        </ul>
+        <h3>対象</h3>
+        <ul>
+          <li>看護学生・医療系学生</li>
+          <li>看護師・その他の医療従事者</li>
+          <li>感染管理・微生物学を学び直したい方</li>
+        </ul>
+        <div class="button-row">
+          <a class="button" href="https://apps.apple.com/jp/app/id6793160371" target="_blank" rel="noopener">App Storeで見る</a>
+          <a class="button button-secondary" href="support.html">サポートを見る</a>
+        </div>
+      </div>
+    </article>
 
-      <strong>Important Notice</strong><br>
+    <article class="app-card" id="tunabyou">
+      <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/33/78/f73378c6-0230-4586-a155-467c93c864ae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="つな病 アプリアイコン">
+      <div class="app-content">
+        <div class="app-title-row">
+          <div>
+            <div class="labels">
+              <span class="label label-education">Education Tool</span>
+            </div>
+            <h2>つな病｜病態生理を因果でつなぐ</h2>
+            <p class="price-line">¥1,000 買い切り</p>
+          </div>
+          <div class="status"><span class="status-dot" aria-hidden="true"></span>App Store 公開中</div>
+        </div>
+        <p>
+          つな病は、疾患の病態生理を「原因 → 反応 → 症状」の因果でたどりながら学ぶための教育アプリです。
+          バラバラになりがちな知識を、つながりとして整理して理解することを目指しています。
+        </p>
+        <h3>主な内容</h3>
+        <ul>
+          <li>病態生理を因果でたどる解説教材</li>
+          <li>疾患ごとの整理と横断的な学習</li>
+          <li>理解を確認する復習機能</li>
+        </ul>
+        <h3>対象</h3>
+        <ul>
+          <li>看護学生・医療系学生</li>
+          <li>新人看護師</li>
+          <li>病態生理を整理して学び直したい方</li>
+        </ul>
+        <div class="button-row">
+          <a class="button" href="https://apps.apple.com/jp/app/id6794830922" target="_blank" rel="noopener">App Storeで見る</a>
+          <a class="button button-secondary" href="support.html">サポートを見る</a>
+        </div>
+      </div>
+    </article>
 
-      Taka Medical Appsが提供するアプリは、
-
-      教育および学習支援を目的としています。
-
-      診断、治療、投薬、抗菌薬の選択、患者個別の医療判断を行うものではありません。
-
-      実際の診療・看護では、所属施設の方針、最新のガイドライン、
-
-      添付文書、地域の耐性状況、医師および医療専門職の判断を優先してください。
-
+    <div class="section-heading" style="margin-top:52px;">
+      <h2>近日公開予定</h2>
+      <p>現在、開発・準備を進めているアプリです。公開時にこのページとApp Storeでご案内します。</p>
     </div>
 
+    <article class="app-card" id="antibio-chronicle">
+      <div class="soon-placeholder">COMING<br>SOON</div>
+      <div class="app-content">
+        <div class="app-title-row">
+          <div>
+            <div class="labels"><span class="label label-education">Education Tool</span></div>
+            <h2>抗菌薬クロニクル</h2>
+          </div>
+          <div class="status soon"><span class="status-dot" aria-hidden="true"></span>準備中</div>
+        </div>
+        <p>
+          抗菌薬と耐性菌の世界を、物語を読み進めながら学ぶ学習アプリです。
+          感染管理や抗菌薬適正使用の考え方を、ストーリーを通して身につけることを目指しています。
+        </p>
+        <div class="review-note">公開に向けて準備中です。公開後、このページにApp Storeへのリンクを掲載予定です。</div>
+      </div>
+    </article>
+
+    <article class="app-card" id="vent-navi">
+      <div class="soon-placeholder">COMING<br>SOON</div>
+      <div class="app-content">
+        <div class="app-title-row">
+          <div>
+            <div class="labels"><span class="label label-education">Education Tool</span></div>
+            <h2>人工呼吸器 判断ナビ</h2>
+          </div>
+          <div class="status soon"><span class="status-dot" aria-hidden="true"></span>準備中</div>
+        </div>
+        <p>
+          人工呼吸器管理まわりの考え方を、リファレンス・図解・確認問題で整理して学ぶための教育アプリです。
+          実際の設定変更や患者個別の判断ではなく、学習と振り返りを支援することを目的としています。
+        </p>
+        <div class="review-note">公開に向けて準備中です。公開後、このページにApp Storeへのリンクを掲載予定です。</div>
+      </div>
+    </article>
+
+    <article class="app-card" id="fluid-navi">
+      <div class="soon-placeholder">COMING<br>SOON</div>
+      <div class="app-content">
+        <div class="app-title-row">
+          <div>
+            <div class="labels"><span class="label label-education">Education Tool</span></div>
+            <h2>体液ナビ</h2>
+          </div>
+          <div class="status soon"><span class="status-dot" aria-hidden="true"></span>準備中</div>
+        </div>
+        <p>
+          輸液・電解質・体液のしくみを、「Na＝水・K＝電気・Ca＝興奮性」という視点でビジュアルに解説する
+          教育アプリです。体液の動きを図で見て理解することを目指しています。
+        </p>
+        <div class="review-note">公開に向けて準備中です。公開後、このページにApp Storeへのリンクを掲載予定です。</div>
+      </div>
+    </article>
+
+    <div class="notice">
+      <strong>Important Notice</strong><br>
+      Taka Medical Appsが提供するアプリは、教育および学習支援を目的としています。
+      診断、治療、投薬、抗菌薬の選択、患者個別の医療判断を行うものではありません。
+      実際の診療・看護では、所属施設の方針、最新のガイドライン、添付文書、地域の耐性状況、
+      医師および医療専門職の判断を優先してください。
+    </div>
   </main>
 
   <footer>
-
     <div class="footer-inner">
-
+      <div>© 2026 Taka Medical Apps. All rights reserved.</div>
       <div>
-
-        © 2026 Taka Medical Apps. All rights reserved.
-
-      </div>
-
-      <div>
-
         <a href="privacy.html">Privacy Policy</a>
-
         <a href="terms.html">Terms</a>
-
         <a href="contact.html">Contact</a>
-
       </div>
-
     </div>
-
   </footer>
-
 </body>
-
 </html>
